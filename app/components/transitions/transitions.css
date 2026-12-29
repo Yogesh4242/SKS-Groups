@@ -1,0 +1,529 @@
+:root {
+  /* ==================================================
+     SKS PALETTE
+  ================================================== */
+
+  --sks-onyx: #101213;
+  --sks-graphite: #222323;
+  --sks-slate: #35393b;
+  --sks-steel: #4e5355;
+  --sks-mist-grey: #6c7378;
+
+  --sks-emerald: #10211d;
+
+  --sks-brown: #4f3119;
+  --sks-timber: #83542a;
+  --sks-antique-gold: #ba834b;
+
+  --sks-fog: #959ea3;
+  --sks-stone: #d0d5d5;
+
+  --sks-stone-warm: #e4dfd4;
+
+  --sks-zoom-ease:
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+/* ==================================================
+   SCROLL LOCK
+================================================== */
+
+body.sks-loader-active {
+  overflow: hidden;
+}
+
+
+/* ==================================================
+   LOADER
+================================================== */
+
+.sks-loader {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background-color:
+    var(--sks-onyx);
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.065'/%3E%3C/svg%3E");
+
+  background-blend-mode:
+    soft-light;
+
+  color:
+    var(--sks-stone);
+
+  opacity: 1;
+}
+
+
+/* ==================================================
+   WRAPPER
+================================================== */
+
+.sks-loader__wrapper {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ==================================================
+   BRAND
+================================================== */
+
+.sks-loader__brand {
+  position: relative;
+
+  /*
+   * Keep the typography centered.
+   *
+   * This remains independent of the loading
+   * label positioning.
+   */
+  width: min(
+    92vw,
+    1280px
+  );
+
+  transform-origin:
+    center center;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+/* ==================================================
+   SVG
+================================================== */
+
+.sks-loader__svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+
+  user-select: none;
+}
+
+
+/* ==================================================
+   TYPOGRAPHY
+================================================== */
+
+.sks-loader__text {
+  font-family:
+    "Arial Black",
+    "Helvetica Neue",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 150px;
+
+  font-weight: 900;
+
+  letter-spacing: -7px;
+}
+
+
+/* ==================================================
+   BASE TEXT
+================================================== */
+
+.sks-loader__text--base {
+  fill:
+    var(--sks-slate);
+
+  opacity: 0.95;
+}
+
+
+/* ==================================================
+   LIQUID TEXT
+================================================== */
+
+.sks-loader__text--liquid {
+  fill:
+    var(--sks-stone-warm);
+}
+
+
+/* ==================================================
+   LOADING LABEL
+================================================== */
+
+.sks-loader__loading {
+  position: absolute;
+
+  /*
+   * Previously the label was positioned against
+   * the entire SVG width, which pushed it too far
+   * toward the outside edge.
+   *
+   * This moves it inward toward the actual end
+   * of SKS-GROUPS.
+   */
+top: 75%;
+
+  right: 13.5%;
+
+  /*
+   * Bring it immediately underneath the
+   * typography instead of leaving a large gap.
+   */
+  bottom: 4.5%;
+
+  font-family:
+    "Helvetica Neue",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size:
+    clamp(
+      0.62rem,
+      0.75vw,
+      0.78rem
+    );
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: 0;
+
+  white-space: nowrap;
+
+  color:
+    rgba(
+      208,
+      213,
+      213,
+      0.78
+    );
+
+  font-variant-numeric:
+    tabular-nums;
+
+  user-select: none;
+}
+
+
+/* ==================================================
+   PERCENTAGE
+================================================== */
+
+.sks-loader__loading span {
+  margin-left: 0.18rem;
+
+  color:
+    rgba(
+      208,
+      213,
+      213,
+      0.78
+    );
+}
+
+
+/* ==================================================
+   FINAL ZOOM
+================================================== */
+
+.sks-loader.is-exiting
+.sks-loader__brand {
+  animation:
+    sks-brand-final-zoom
+    1100ms
+    var(--sks-zoom-ease)
+    forwards;
+}
+
+
+.sks-loader.is-exiting
+.sks-loader__loading {
+  animation:
+    sks-loading-fade
+    400ms
+    ease
+    forwards;
+}
+
+
+.sks-loader.is-exiting {
+  animation:
+    sks-background-exit
+    1100ms
+    var(--sks-zoom-ease)
+    forwards;
+}
+
+
+/* ==================================================
+   SMOOTH TYPOGRAPHIC ZOOM
+================================================== */
+
+@keyframes sks-brand-final-zoom {
+  from {
+    transform:
+      scale(1);
+
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      scale(9);
+
+    opacity: 0;
+  }
+}
+
+
+/* ==================================================
+   BACKGROUND
+================================================== */
+
+@keyframes sks-background-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+
+/* ==================================================
+   LOADING LABEL EXIT
+================================================== */
+
+@keyframes sks-loading-fade {
+  from {
+    opacity: 0.78;
+
+    transform:
+      translateY(0);
+  }
+
+  to {
+    opacity: 0;
+
+    transform:
+      translateY(5px);
+  }
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+  .sks-loader.is-exiting
+  .sks-loader__brand {
+    animation:
+      sks-reduced-exit
+      300ms
+      ease
+      forwards;
+  }
+
+  .sks-loader.is-exiting {
+    animation:
+      sks-background-exit
+      300ms
+      ease
+      forwards;
+  }
+}
+
+
+@keyframes sks-reduced-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (
+  max-width: 900px
+) {
+  .sks-loader__brand {
+    width: 94vw;
+  }
+
+  .sks-loader__text {
+    font-size: 150px;
+  }
+
+  .sks-loader__loading {
+    right: 8%;
+  }
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (
+  max-width: 640px
+) {
+  .sks-loader__brand {
+    width: 96vw;
+  }
+
+  .sks-loader__text {
+    font-size: 150px;
+
+    letter-spacing: -6px;
+  }
+
+  .sks-loader__loading {
+    /*
+     * Keep it near the end of the word,
+     * while avoiding the viewport edge.
+     */
+    right: 5%;
+
+    bottom: 5%;
+
+    font-size: 0.58rem;
+  }
+}
+
+
+/* ==================================================
+   SMALL MOBILE
+================================================== */
+
+@media (
+  max-width: 380px
+) {
+  .sks-loader__brand {
+    width: 98vw;
+  }
+
+  .sks-loader__loading {
+    font-size: 0.54rem;
+  }
+}
+
+
+#sks-page-transition {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: block;
+
+  pointer-events: none;
+
+  z-index: 9999;
+}
+
+
+/* =========================================================
+   SKS SITE TRANSITION
+========================================================= */
+
+.sks-site-transition {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  z-index: 99999;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  /*
+   * VERY IMPORTANT:
+   *
+   * This layer does not participate
+   * in page layout.
+   *
+   * It cannot push the hero down.
+   */
+  isolation: isolate;
+}
+
+
+.sks-site-transition__canvas {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LOADER SCROLL LOCK
+========================================================= */
+
+body.sks-loader-active {
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  .sks-site-transition {
+    display: none;
+  }
+
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+/* fonts import */
+/* @import "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"; */
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* new for transitions bg*/
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+/* ==========================================================================
+   FOOTER: contact section first, then the footer details
+   (works on any copy of the footer that uses the .ft-* classes)
+========================================================================== */
+footer .ft-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-inner > .ft-contact { order: 1; padding: 0 0 clamp(40px, 6vw, 72px); }
+.ft-inner > .ft-form    { order: 2; padding-bottom: clamp(56px, 8vw, 104px); }
+.ft-inner > .ft-top + .ft-rule { order: 3; }
+.ft-inner > .ft-top     { order: 4; padding: clamp(40px, 6vw, 72px) 0 clamp(56px, 8vw, 104px); }
+.ft-inner > .ft-form + .ft-rule { order: 5; }
+.ft-inner > .ft-bottom  { order: 6; }
+
+html {
+  /* Reserves space for the scrollbar so layout never shifts */
+  scrollbar-gutter: stable; 
+}
