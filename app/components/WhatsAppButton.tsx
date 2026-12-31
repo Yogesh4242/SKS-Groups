@@ -1,11 +1,36 @@
 // app/components/WhatsAppButton.tsx
+
+
+
 'use client';
+
+import { usePathname } from "next/navigation";
 
 const PHONE_NUMBER = '918190923665'; // country code + number, no "+" or spaces
 const MESSAGE = "Hello SKS Groups, I'd like to inquire about your construction services.";
 const HREF = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
 
+//conditional button hidden on some chossen routes, same as ConditionalNavbar.tsx
+const hiddenRoutes = [
+  "/projects/dreamwalk/project1",
+  "/projects/dreamwalk/project2",
+  "/projects/dreamwalk/project3",
+  "/projects/dreamwalk/project4",
+  "/projects/dreamwalk/calibrate",
+  "/2d-calibrate",
+];
+
 export default function WhatsAppButton() {
+  const pathname = usePathname();
+  
+    const hidewhatsappbutton = hiddenRoutes.some(
+      (route) =>
+        pathname === route ||
+        pathname.startsWith(`${route}/`)
+    );
+  
+    if (hidewhatsappbutton) return null;
+
   return (
     <>
       <style>{`

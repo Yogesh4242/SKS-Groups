@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 
 const sksTexture = `url("data:image/svg+xml,${encodeURIComponent(`
   <svg
@@ -35,7 +34,6 @@ const sksTexture = `url("data:image/svg+xml,${encodeURIComponent(`
 `)}")`;
 
 export default function Projects() {
-  const router = useRouter();
 
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [scrollY, setScrollY] = useState(0);
@@ -85,13 +83,19 @@ export default function Projects() {
     };
   }, []);
 
-  const goToProject = (id: number) => {
-    if (id === 1) router.push("/projects/dreamwalk/project1");
-    if (id === 2) router.push("/projects/dreamwalk/project2");
-    if (id === 3) router.push("/projects/dreamwalk/project3");
-    if (id === 4) router.push("/projects/dreamwalk/project4");
+const goToProject = (id: number) => {
+  const projectRoutes: Record<number, string> = {
+    1: "https://dreamwalk.sksgroups.net/projects/Apache-Residence",
+    2: "https://dreamwalk.sksgroups.net/projects/NOVA-(Villa)",
+    3: "https://dreamwalk.sksgroups.net/projects/The-Terrace-Garden",
   };
 
+  const url = projectRoutes[id];
+
+  if (url) {
+    window.location.assign(url);
+  }
+};
   const projects = [
     {
       id: 1,
@@ -129,18 +133,19 @@ export default function Projects() {
       reverse: false,
       year: "2024",
     },
-    {
-      id: 4,
-      title: "Modern Canteen",
-      subtitle: "Commercial / Healthcare",
-      location: "Chennai",
-      name: "Functional Design",
-      description:
-        "Executed within an active hospital environment, this project required careful coordination to ensure zero disruption to patients and medical staff. Our team managed material handling and on-site operations with precision, maintaining a smooth and controlled workflow throughout. By combining an underutilized storeroom and washroom, we developed a functional canteen space.",
-      image: "/projects-preview/p4.webp",
-      reverse: true,
-      year: "2023",
-    },
+    // removed the canteen project from the list of projects.
+    // {
+    //   id: 4,
+    //   title: "Modern Canteen",
+    //   subtitle: "Commercial / Healthcare",
+    //   location: "Chennai",
+    //   name: "Functional Design",
+    //   description:
+    //     "Executed within an active hospital environment, this project required careful coordination to ensure zero disruption to patients and medical staff. Our team managed material handling and on-site operations with precision, maintaining a smooth and controlled workflow throughout. By combining an underutilized storeroom and washroom, we developed a functional canteen space.",
+    //   image: "/projects-preview/p4.webp",
+    //   reverse: true,
+    //   year: "2023",
+    // },
   ];
 
   const capabilities = [
