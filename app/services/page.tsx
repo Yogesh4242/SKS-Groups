@@ -39,15 +39,15 @@ const projectsData = [
     category: "RESIDENTIAL",
     image: "/projects-preview/p3.webp",
   },
-  {
-    id: 4,
-    code: "SKS — 004",
-    title: "Modern Canteen",
-    location: "Chennai",
-    year: "2023",
-    category: "COMMERCIAL / HEALTHCARE",
-    image: "/projects-preview/p4.webp",
-  },
+  // {
+  //   id: 4,
+  //   code: "SKS — 004",
+  //   title: "Modern Canteen",
+  //   location: "Chennai",
+  //   year: "2023",
+  //   category: "COMMERCIAL / HEALTHCARE",
+  //   image: "/projects-preview/p4.webp",
+  // },
 ];
 
 const services = [
@@ -383,7 +383,7 @@ export default function Services() {
                       COMING SOON <span>·</span>
                     </button>
                   ) : (
-                    <Link href={`/${svc.slug}`} className="panel-btn-solid">
+                    <Link href= "/projects" className="panel-btn-solid">
                       EXPLORE {svc.title} <span>→</span>
                     </Link>
                   )}

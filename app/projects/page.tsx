@@ -1053,9 +1053,9 @@ const goToProject = (id: number) => {
               onMouseEnter={() => setHoveredId(project.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              <div className="project-ghost-num" aria-hidden="true">
+              {/* <div className="project-ghost-num" aria-hidden="true">
                 {String(project.id).padStart(2, "0")}
-              </div>
+              </div> */}
 
               <div className="block-header">
                 <div className="block-header-left">

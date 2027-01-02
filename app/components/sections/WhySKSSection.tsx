@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/dist/ScrollToPlugin';
+import { useLenis } from 'lenis/react';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -169,19 +170,30 @@ export default function WhySKSSection() {
   }, { scope: sectionRef, dependencies: [] });
 
   // ── Click a side-nav name → scroll to that card ──
-  const goToCard = contextSafe((index: number) => {
-    const st = stRef.current;
-    if (!st) return;
-    // Card i is centred at progress i / (n - 1) (same maths the snap uses)
-    const y = st.start + (st.end - st.start) * (index / (reasons.length - 1));
-    const distance = Math.abs(index - activeRef.current);
+
+  //new to avoid the previous sections lenis 
+const lenis = useLenis();
+
+const goToCard = contextSafe((index: number) => {
+  const st = stRef.current;
+  if (!st) return;
+  const y = st.start + (st.end - st.start) * (index / (reasons.length - 1));
+  const distance = Math.abs(index - activeRef.current);
+
+  if (lenis) {
+    lenis.scrollTo(y, {
+      duration: Math.min(1.6, 0.6 + distance * 0.2),
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
+  } else {
     gsap.to(window, {
       scrollTo: { y, autoKill: false },
       duration: Math.min(1.6, 0.6 + distance * 0.2),
       ease: 'power3.inOut',
       overwrite: true,
     });
-  });
+  }
+});
 
   return (
     <>
@@ -573,11 +585,11 @@ export default function WhySKSSection() {
             <div className="whysks-eyebrow-line" aria-hidden="true" />
             <span className="whysks-eyebrow-text">Why Choose SKS Groups</span>
           </div>
-          <div className="whysks-counter">
+          {/* <div className="whysks-counter">
             <span ref={counterRef} className="whysks-counter-current">01</span>
             <span className="whysks-counter-sep">/</span>
             <span className="whysks-counter-total">06</span>
-          </div>
+          </div> */}
         </div>
 
         {/* ── Right-side nav ── */}

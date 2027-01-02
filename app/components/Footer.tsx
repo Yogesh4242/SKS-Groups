@@ -27,13 +27,13 @@ const hiddenRoutes = [
 /* ============================================================================
    CONTENT
 ============================================================================ */
-const PHONE = '+91 81909 23665';
-const PHONE_HREF = 'tel:+918190923665';
-const EMAIL = 'contact@sksgroups.net';
+const PHONE = '+91 99628 19789';
+const PHONE_HREF = 'tel:+919962819789';
+const EMAIL = 'sksgroupinfra@gmail.com';
 
 const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  // { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Services', href: '/services' },
   { label: 'Contact', href: '/contact' },
@@ -48,9 +48,28 @@ const SERVICES = [
 ];
 
 const SOCIAL = [
-  { label: 'WhatsApp', href: 'https://wa.me/918190923665' },
-  { label: 'Instagram', href: '#' },
-  { label: 'LinkedIn', href: '#' },
+  { label: 'WhatsApp', href: 'https://wa.me/919962819789' },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/sksgroupinfra?gwpx=bmg0M2JraHk5cms0',
+  },
+  { label: 'Google Maps', href: 'https://maps.app.goo.gl/fykXTEDxZTCyjjyx9' },
+  // { label: 'LinkedIn', href: '#' },
+];
+
+const PROJECTS_3D = [
+  {
+    label: 'Apache Residence',
+    href: 'https://dreamwalk.sksgroups.net/projects/Apache-Residence',
+  },
+  {
+    label: 'NOVA (Villa)',
+    href: 'https://dreamwalk.sksgroups.net/projects/NOVA-(Villa)',
+  },
+  {
+    label: 'The Terrace Garden',
+    href: 'https://dreamwalk.sksgroups.net/projects/The-Terrace-Garden',
+  },
 ];
 
 const MARQUEE_WORDS = SERVICES.map((s) => s.label);
@@ -426,6 +445,17 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
+
+            <div className="ft-col ft-col--projects3d ft-rev" style={rev(560)}>
+              <h3 className="ft-col-title">View Our Projects in 3D</h3>
+              <ul>
+                {PROJECTS_3D.map((l) => (
+                  <li key={l.label}>
+                    <RollLink href={l.href} label={l.label} variant="arrow" />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
         </div>
 
@@ -673,6 +703,7 @@ const CSS = `
   }
   .ft-col--follow { order: 2; }
   .ft-col--services { order: 3; grid-column: 1 / -1; }
+  .ft-col--projects3d { order: 4; grid-column: 1 / -1; }
 
   @media (min-width: 640px) {
     .ft-cols {
@@ -680,6 +711,7 @@ const CSS = `
       gap: 44px clamp(20px, 3vw, 48px);
     }
     .ft-col--follow, .ft-col--services { order: 0; grid-column: auto; }
+    .ft-col--projects3d { order: 0; grid-column: 1 / -1; }
   }
 
   .ft-col-title {
@@ -697,6 +729,13 @@ const CSS = `
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  @media (min-width: 640px) {
+    .ft-col.ft-col--projects3d ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
   }
 
   .ft-link {

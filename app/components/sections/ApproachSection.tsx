@@ -1,4 +1,4 @@
-//components/sections/ApproachSection.tsx
+// components/sections/ApproachSection.tsx
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
@@ -29,7 +29,7 @@ const STEPS: Step[] = [
     text: 'We begin by understanding the requirement, the environment, and what success needs to look like. Site, budget, constraints, and intent are captured before a single line is drawn.',
     deliverables: ['Site Analysis', 'Requirement Brief', 'Feasibility Notes', 'Success Criteria'],
     colors: ['#6F5230', '#AB9C89'],
-    image: '/approach/Understand.png',
+    image: '/approach/Understand.webp',
   },
   {
     number: '02',
@@ -37,7 +37,7 @@ const STEPS: Step[] = [
     text: 'Every strong result starts with a clear plan, realistic timelines, and considered decisions. Concept layouts, schedules, and material strategy are aligned before execution begins.',
     deliverables: ['Concept Layout', 'Schedule Plan', 'Material Strategy', 'Cost Outline'],
     colors: ['#2A4F42', '#7FA595'],
-    image: '/approach/Plan.png',
+    image: '/approach/Plan.webp',
   },
   {
     number: '03',
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
     text: 'Our focus shifts from planning to disciplined execution, coordination, and problem solving. Trades, materials, and timelines are held to a single line of intent on site.',
     deliverables: ['Site Supervision', 'Trade Coordination', 'Quality Control', 'Progress Reports'],
     colors: ['#38506A', '#8DA4BF'],
-    image: '/approach/Execute.png',
+    image: '/approach/Execute.webp',
   },
   {
     number: '04',
@@ -53,7 +53,7 @@ const STEPS: Step[] = [
     text: 'The final result is measured by quality, reliability, and how well it performs in the real world. Handover is measured against what was promised — and then some.',
     deliverables: ['Final Inspection', 'Handover Docs', 'Post-Delivery Support', 'Warranty'],
     colors: ['#5C3541', '#B58C98'],
-    image: '/approach/Delivery.png',
+    image: '/approach/Delivery.webp',
   },
 ];
 
@@ -64,6 +64,7 @@ export default function ApproachSection() {
   const sideRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
+  const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const metricsRef = useRef({ base: 84, step: 14 });
 
@@ -99,6 +100,7 @@ export default function ApproachSection() {
     let lastTail = -1;
     let lastProg = '';
     const lastStick: string[] = [];
+    const lastPadB: string[] = [];
     const lastTf: string[] = [];
     const lastCover: string[] = [];
     const rail = section.querySelector<HTMLElement>('.sks-ap-steps');
@@ -121,28 +123,29 @@ export default function ApproachSection() {
     // base = where the first card sticks. On phones the header is pinned, so the
     // cards stack right below it (measured, so it fits every screen size).
     const metrics = () => {
-  const desk = mqDesk.matches;
+      const desk = mqDesk.matches;
 
-  if (desk) return { desk, base: 118, step: 26 };
+      if (desk) return { desk, base: 118, step: 26 };
 
-  if (mqPhone.matches) {
-    const headerHeight = Math.ceil(side.getBoundingClientRect().height);
+      if (mqPhone.matches) {
+        const headerHeight = Math.ceil(side.getBoundingClientRect().height);
 
-    return {
-      desk,
-      base: headerHeight + 64,
-      step: 12,
+        return {
+          desk,
+          base: headerHeight + 64,
+          step: 12,
+        };
+      }
+
+      return { desk, base: 84, step: 14 };
     };
-  }
-
-  return { desk, base: 84, step: 14 };
-};
 
     const update = () => {
       raf = 0;
+      const slots = slotRefs.current.filter(Boolean) as HTMLDivElement[];
       const cards = cardRefs.current.filter(Boolean) as HTMLElement[];
       const n = cards.length;
-      if (!n) return;
+      if (!n || slots.length !== n) return;
 
       const vh = window.innerHeight || 1;
       const { desk, base, step } = metrics();
@@ -150,7 +153,7 @@ export default function ApproachSection() {
       // Touch devices always use native sticky, even on the desktop layout (iPad Pro 13")
       const sticky = canSticky && (!desk || mqTouch.matches);
       const stackRect = stack.getBoundingClientRect();
-      const gap = parseFloat(getComputedStyle(cards[0]).marginBottom) || 0;
+      const gap = parseFloat(getComputedStyle(slots[0]).marginBottom) || 0;
 
       if (sticky) {
         if (section.dataset.sticky !== '1') section.dataset.sticky = '1';
@@ -158,25 +161,51 @@ export default function ApproachSection() {
         delete section.dataset.sticky;
       }
 
+      // Measure inner <article> heights so slot bottom-padding never feeds back into itself.
+      const heights: number[] = cards.map((c) => c.offsetHeight);
+
+      // Equalize the bottom edge of every sticky slot to the lowest stacked card
+      // so all 4 cards unstick on the exact same pixel (preserving the stepped pile).
+      const maxBottomOffset = sticky
+        ? Math.max(...heights.map((h, i) => i * step + h))
+        : 0;
+
       // "Natural" positions (where each card sits before any sticking).
       // Built from heights so they stay correct even when cards are sticky.
       const natTop: number[] = [];
-      const heights: number[] = [];
       const actual: number[] = [];
       const shift: number[] = [];
       let y = 0;
 
       cards.forEach((c, i) => {
-        heights[i] = c.offsetHeight;
+        const padB = sticky
+          ? Math.max(0, Math.round(maxBottomOffset - (i * step + heights[i])))
+          : 0;
+
         natTop[i] = stackRect.top + y;
-        y += heights[i] + gap;
+        y += heights[i] + padB + gap;
+
         // only write when it changed: writing then measuring every frame forces layout
         const st = `${base + i * step}px`;
-        if (lastStick[i] !== st) { lastStick[i] = st; c.style.setProperty('--stick', st); }
+        if (lastStick[i] !== st) {
+          lastStick[i] = st;
+          slots[i].style.setProperty('--stick', st);
+        }
+
+        const pb = `${padB}px`;
+        if (lastPadB[i] !== pb) {
+          lastPadB[i] = pb;
+          slots[i].style.setProperty('--pad-b', pb);
+        }
       });
 
-      // Phones: the pinned header must let go together with the card pile.
-      const tail = sticky && mqPhone.matches ? Math.round(heights[n - 1] + 10) : 0;
+      // Phones: match grid bottom to header height at the exact pixel the card pile unsticks,
+      // so the header and stepped stack release and scroll away together without colliding.
+      const sideHeight = side.getBoundingClientRect().height;
+      const tail =
+        sticky && mqPhone.matches
+          ? Math.max(0, Math.ceil(base - sideHeight + maxBottomOffset))
+          : 0;
       if (tail !== lastTail) {
         lastTail = tail;
         section.style.setProperty('--tail', `${tail}px`);
@@ -241,24 +270,24 @@ export default function ApproachSection() {
     const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     const settle = window.setTimeout(update, 400);
+    document.fonts?.ready.then(schedule);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     window.addEventListener('load', schedule);
 
-        const headerObserver = new ResizeObserver(() => {
-          schedule();
-          });
+    const sizeObserver = new ResizeObserver(() => {
+      schedule();
+    });
 
-        headerObserver.observe(side);
+    sizeObserver.observe(side);
+    cardRefs.current.forEach((c) => {
+      if (c) sizeObserver.observe(c);
+    });
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(settle);
-
-
-     headerObserver.disconnect();
-
-
+      sizeObserver.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       window.removeEventListener('load', schedule);
@@ -267,13 +296,13 @@ export default function ApproachSection() {
 
   const goTo = (i: number) => {
     const stack = stackRef.current;
-    const card = cardRefs.current[i];
-    if (!stack || !card) return;
+    const slots = slotRefs.current.filter(Boolean) as HTMLDivElement[];
+    const slot = slots[i];
+    if (!stack || !slot) return;
     const { base, step } = metricsRef.current;
-    const cards = cardRefs.current.filter(Boolean) as HTMLElement[];
-    const gap = parseFloat(getComputedStyle(card).marginBottom) || 0;
+    const gap = parseFloat(getComputedStyle(slots[0]).marginBottom) || 0;
     let offset = 0;
-    for (let k = 0; k < i; k++) offset += cards[k].offsetHeight + gap;
+    for (let k = 0; k < i; k++) offset += slots[k].offsetHeight + gap;
     const natTop = stack.getBoundingClientRect().top + offset;
     window.scrollTo({
       top: window.scrollY + natTop - (base + i * step) + 2,
@@ -406,20 +435,20 @@ export default function ApproachSection() {
           margin: clamp(20px, 5vh, 44px) 0 0;
           padding: 0 0 0 28px;
         }
-        
+
         /* BOLDER FLOW LINES */
         .sks-ap-steps::before,
         .sks-ap-steps::after {
           content: '';
           position: absolute;
-          left: -1px; 
+          left: -1px;
           top: 0;
-          width: 2px; 
+          width: 2px;
           border-radius: 2px;
         }
         .sks-ap-steps::before {
           height: 100%;
-          background: rgba(255,255,255,0.15); 
+          background: rgba(255,255,255,0.15);
           transform: scaleY(0);
           transform-origin: top;
           transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
@@ -457,22 +486,22 @@ export default function ApproachSection() {
         .sks-ap-step::before {
           content: '';
           position: absolute;
-          left: -28px; 
+          left: -28px;
           top: 50%;
           width: 8px;
           height: 8px;
-          transform: translate(-50%, -50%); 
+          transform: translate(-50%, -50%);
           background: var(--page);
           border: 2px solid rgba(255,255,255,0.3);
-          border-radius: 50%; 
+          border-radius: 50%;
           transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease);
           z-index: 2;
         }
-        
+
         .sks-ap-step.is-active::before {
           background: var(--c2);
           border-color: var(--c2);
-          transform: translate(-50%, -50%) scale(1.3); 
+          transform: translate(-50%, -50%) scale(1.3);
         }
 
         .sks-ap-step-num {
@@ -499,12 +528,15 @@ export default function ApproachSection() {
           padding-bottom: clamp(40px, 12vh, 140px);
         }
 
+        .sks-ap-card-slot {
+          margin-bottom: 26px;
+        }
+
         .sks-ap-card {
           position: relative;
           display: grid;
           grid-template-columns: 56px minmax(0, 1fr);
           min-height: 470px;
-          margin-bottom: 26px;
           border: 1px solid var(--border);
           border-radius: 6px;
           overflow: hidden;
@@ -668,7 +700,7 @@ export default function ApproachSection() {
           color: var(--text-primary);
           margin: 0 0 16px 0;
         }
-        
+
         .sks-ap-card-text {
           font-family: 'Outfit', sans-serif;
           font-size: 0.95rem;
@@ -698,7 +730,7 @@ export default function ApproachSection() {
           grid-template-columns: 1fr;
           border-top: 1px solid var(--border);
         }
-        
+
         .sks-ap-check li {
           display: flex;
           align-items: center;
@@ -749,11 +781,16 @@ export default function ApproachSection() {
         }
 
         /* Native sticky stacking on phones/tablets (set by JS only when the page
-           allows it). The browser moves the cards itself, so no per-frame JS
+           allows it). The browser moves the slots itself, so no per-frame JS
            positioning and no lag/jitter while touch-scrolling. */
-        .sks-ap[data-sticky="1"] .sks-ap-card {
+        .sks-ap[data-sticky="1"] .sks-ap-card-slot {
           position: sticky;
           top: var(--stick, 84px);
+          padding-bottom: var(--pad-b, 0px);
+          pointer-events: none;
+        }
+        .sks-ap[data-sticky="1"] .sks-ap-card {
+          pointer-events: auto;
           will-change: auto;
         }
         /* Desktop-layout left panel (e.g. iPad Pro 13" = 1032px): pinned by the browser too */
@@ -781,11 +818,11 @@ export default function ApproachSection() {
            Everything is sized with clamp()/vw so it scales on every phone. */
         @media (max-width: 639px) {
           /* --tail (set by JS) shortens the area the pinned header lives in, so the
-             header lets go exactly when the card pile leaves; the section padding adds
-             the same amount back so the page length doesn't change. */
+             header lets go at the exact pixel the stepped card pile unsticks; the
+             section padding adds the same amount back so the page length doesn't change. */
           .sks-ap { padding: 96px 0 calc(56px + var(--tail, 0px)); --sks-ap-bg: #0b0b0c; }
           .sks-ap-inner { --ap-pad: clamp(16px, 5vw, 28px); padding: 0 var(--ap-pad); }
-          /* block (not grid) so the header can stay pinned for the whole stack */
+          /* flow-root (not grid) so the header can stay pinned for the whole stack */
           .sks-ap-grid { display: flow-root; }
           .sks-ap-side { margin-bottom: 34px; }
 
@@ -796,7 +833,7 @@ export default function ApproachSection() {
             z-index: 30;
             margin: 0 calc(var(--ap-pad) * -1) 0;
             padding: 18px var(--ap-pad) 14px;
-            // background: var(--sks-ap-bg);
+            /* background: var(--sks-ap-bg); */
           }
           /* soft fade where the cards slide under the pinned header */
           .sks-ap[data-sticky="1"] .sks-ap-side::after {
@@ -804,7 +841,7 @@ export default function ApproachSection() {
             position: absolute;
             left: 0; right: 0; top: 100%;
             height: 14px;
-            // background: linear-gradient(var(--sks-ap-bg), transparent);
+            /* background: linear-gradient(var(--sks-ap-bg), transparent); */
             pointer-events: none;
           }
 
@@ -848,11 +885,19 @@ export default function ApproachSection() {
           .sks-ap-step-title { display: none; }
 
           /* Compact horizontal cards */
-          .sks-ap-stack { padding-bottom: 40px; margin-bottom: calc(var(--tail, 0px) * -1); }
+          .sks-ap-stack {
+            padding-bottom: 0;
+            margin-bottom: calc(var(--tail, 0px) * -1);
+          }
+          .sks-ap-card-slot {
+            margin-bottom: 14px;
+          }
+          .sks-ap-card-slot:last-child {
+            margin-bottom: 0;
+          }
           .sks-ap-card {
             grid-template-columns: clamp(30px, 9vw, 40px) minmax(0, 1fr);
             min-height: 0;
-            margin-bottom: 14px;
             border-radius: 8px;
           }
           .sks-ap-spine { padding: 14px 0; justify-content: flex-start; }
@@ -948,61 +993,66 @@ export default function ApproachSection() {
 
           <div ref={stackRef} className="sks-ap-stack">
             {STEPS.map((step, i) => (
-              <article
+              <div
                 key={step.number}
-                ref={(el) => { cardRefs.current[i] = el; }}
-                className={`sks-ap-card ${i <= seen || (i === 0 && inView) ? 'is-in' : ''}`}
-                style={{
-                  '--c1': step.colors[0],
-                  '--c2': step.colors[1],
-                } as CSSProperties}
+                ref={(el) => { slotRefs.current[i] = el; }}
+                className="sks-ap-card-slot"
               >
-                <span className="sks-ap-cover" aria-hidden="true" />
-                <div className="sks-ap-spine" aria-hidden="true">
-                  <span className="sks-ap-spine-num">{step.number}</span>
-                  <span className="sks-ap-spine-label">
-                    Step {step.number} / {String(STEPS.length).padStart(2, '0')}
-                  </span>
-                </div>
+                <article
+                  ref={(el) => { cardRefs.current[i] = el; }}
+                  className={`sks-ap-card ${i <= seen || (i === 0 && inView) ? 'is-in' : ''}`}
+                  style={{
+                    '--c1': step.colors[0],
+                    '--c2': step.colors[1],
+                  } as CSSProperties}
+                >
+                  <span className="sks-ap-cover" aria-hidden="true" />
+                  <div className="sks-ap-spine" aria-hidden="true">
+                    <span className="sks-ap-spine-num">{step.number}</span>
+                    <span className="sks-ap-spine-label">
+                      Step {step.number} / {String(STEPS.length).padStart(2, '0')}
+                    </span>
+                  </div>
 
-                <div className="sks-ap-layout">
-                  <div className="sks-ap-content">
-                    <h3 className="sks-ap-card-title sks-ap-rev font-['Cormorant_Garamond',serif]">{step.title}</h3>
-                    <p className="sks-ap-card-text sks-ap-rev font-['Outfit',sans-serif]">{step.text}</p>
+                  <div className="sks-ap-layout">
+                    <div className="sks-ap-content">
+                      <h3 className="sks-ap-card-title sks-ap-rev font-['Cormorant_Garamond',serif]">{step.title}</h3>
+                      <p className="sks-ap-card-text sks-ap-rev font-['Outfit',sans-serif]">{step.text}</p>
 
-                    <div className="sks-ap-list-wrap sks-ap-rev">
-                      <div className="sks-ap-sub font-['Outfit',sans-serif]">Deliverables</div>
-                      <ul className="sks-ap-check">
-                        {step.deliverables.map((d) => (
-                          <li key={d} className="font-['Outfit',sans-serif]">
-                            <svg className="sks-ap-tick" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                              <path
-                                d="M2.5 8.5l3.5 3.5 7.5-8"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                            {d}
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="sks-ap-list-wrap sks-ap-rev">
+                        <div className="sks-ap-sub font-['Outfit',sans-serif]">Deliverables</div>
+                        <ul className="sks-ap-check">
+                          {step.deliverables.map((d) => (
+                            <li key={d} className="font-['Outfit',sans-serif]">
+                              <svg className="sks-ap-tick" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path
+                                  d="M2.5 8.5l3.5 3.5 7.5-8"
+                                  stroke="currentColor"
+                                  strokeWidth="1.4"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="sks-ap-image-wrap">
+                      <img
+                        src={step.image}
+                        alt={step.title}
+                        className="sks-ap-image"
+                        loading="eager"
+                      />
+                      <div className="sks-ap-image-shade" />
+                      <div className="sks-ap-image-tint" />
                     </div>
                   </div>
-
-                  <div className="sks-ap-image-wrap">
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      className="sks-ap-image"
-                      loading="eager"
-                    />
-                    <div className="sks-ap-image-shade" />
-                    <div className="sks-ap-image-tint" />
-                  </div>
-                </div>
-              </article>
+                </article>
+              </div>
             ))}
           </div>
         </div>

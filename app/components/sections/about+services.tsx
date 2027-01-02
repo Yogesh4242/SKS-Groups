@@ -34,7 +34,7 @@ const SERVICES = [
     title: 'Architecture & Design',
     description:
       'Translating visionary concepts into meticulously crafted spaces that reflect your unique lifestyle.',
-    imageUrl: '/services/theme-new/Architecture.png',
+    imageUrl: '/services/theme-new/Architecture.webp',
     // Burnished bronze & warm honey ambient highlight (reference match)
     cardBase:
       'linear-gradient(122deg, #2b1e12 0%, #4b3520 46%, #6e4e2c 84%, #3c2917 100%)',
@@ -47,7 +47,7 @@ const SERVICES = [
     title: 'Turnkey Construction',
     description:
       'Delivering seamless, end-to-end execution where flawless craftsmanship meets unyielding structural integrity.',
-    imageUrl: '/services/theme-new/Turnkey Construction.png',
+    imageUrl: '/services/theme-new/Turnkey Construction.webp',
     // Deep antique brass & amber umber
     cardBase:
       'linear-gradient(128deg, #241910 0%, #45311c 48%, #654726 86%, #312113 100%)',
@@ -60,7 +60,7 @@ const SERVICES = [
     title: 'Demolition',
     description:
       'Paving the way for new beginnings through safe, systematic, and precision-driven site clearance.',
-    imageUrl: '/services/theme-new/demolition.png',
+    imageUrl: '/services/theme-new/demolition.webp',
     // Smoked espresso bronze & muted copper-gold
     cardBase:
       'linear-gradient(118deg, #1f160f 0%, #3d2b1b 50%, #5a3e23 88%, #2a1d12 100%)',
@@ -73,7 +73,7 @@ const SERVICES = [
     title: 'Renovation & Interiors',
     description:
       'Breathing new life into existing spaces with refined aesthetics, intelligent layouts, and bespoke detailing.',
-    imageUrl: '/services/theme-new/Renovation.png',
+    imageUrl: '/services/theme-new/Renovation.webp',
     // Warm champagne ochre & soft gilded sheen
     cardBase:
       'linear-gradient(124deg, #2e2114 0%, #523b23 45%, #755530 85%, #3e2c19 100%)',
@@ -86,7 +86,7 @@ const SERVICES = [
     title: 'Project Handover',
     description:
       'Ensuring flawless completion with rigorous quality checks, delivering your space perfectly ready for its new chapter.',
-    imageUrl: '/services/theme-new/project-Handover.png',
+    imageUrl: '/services/theme-new/project-Handover.webp',
     // Rich imperial bronze & luminous gold highlight
     cardBase:
       'linear-gradient(120deg, #271b10 0%, #4a351e 48%, #70502b 86%, #342414 100%)',
@@ -131,12 +131,13 @@ export default function AboutServicesSection() {
     let observer: ResizeObserver | null = null;
 
     const place = () => {
-      if (!snap) return;
+  const unifiedEl = unifiedRef.current;
+  if (!snap || !unifiedEl) return;
 
-      const host: HTMLElement =
-        aboutEl.parentElement?.classList.contains('pin-spacer')
-          ? aboutEl.parentElement
-          : aboutEl;
+  const host: HTMLElement =
+    unifiedEl.parentElement?.classList.contains('pin-spacer')
+      ? unifiedEl.parentElement
+      : unifiedEl;
 
       const rect = host.getBoundingClientRect();
       const topAbs = rect.top + window.scrollY;
@@ -245,39 +246,31 @@ export default function AboutServicesSection() {
       const mm = gsap.matchMedia();
 
       // A. DESKTOP (>= 1051px) — Original dual-pin behavior unchanged
-      mm.add(DESKTOP_MQ, () => {
-        gsap.set(cards, { yPercent: 0, scale: 1, opacity: 1 });
-        gsap.set(cards.slice(1), { yPercent: 100 });
+// AboutServicesSection.tsx — replace block "A. DESKTOP (>= 1051px)"
+mm.add(DESKTOP_MQ, () => {
+  const unifiedEl = unifiedRef.current;
+  if (!unifiedEl) return;
 
-        const startStr = () =>
-          `top ${window.innerHeight - servicesEl.offsetHeight}px`;
-        const endStr = () => `+=${(cards.length - 1) * window.innerHeight}`;
+  gsap.set(cards, { yPercent: 0, scale: 1, opacity: 1 });
+  gsap.set(cards.slice(1), { yPercent: 100 });
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: servicesEl,
-            start: startStr,
-            end: endStr,
-            pin: true,
-            scrub: 1,
-            pinSpacing: true,
-            invalidateOnRefresh: true,
-          },
-        });
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: unifiedEl,
+      start: 'bottom bottom',
+      end: () => `+=${(cards.length - 1) * window.innerHeight}`,
+      pin: true,
+      scrub: 0.6,
+      pinSpacing: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
 
-        cards.slice(1).forEach((card) => {
-          timeline.to(card, { yPercent: 0, duration: 1, ease: 'none' });
-        });
-
-        ScrollTrigger.create({
-          trigger: servicesEl,
-          start: startStr,
-          end: endStr,
-          pin: aboutEl,
-          pinSpacing: false,
-          invalidateOnRefresh: true,
-        });
-      });
+  cards.slice(1).forEach((card) => {
+    timeline.to(card, { yPercent: 0, duration: 1, ease: 'none' });
+  });
+});
 
       // B. TABLET (740px–1050px) — Unified opaque card stack across all iPads
       mm.add(TABLET_MQ, () => {
@@ -1108,26 +1101,26 @@ export default function AboutServicesSection() {
           }
 
           /* FULL-WIDTH UNCROPPED LANDSCAPE IMAGE (~28–33% of total screen) */
-          .sks-image-col {
-            flex: 0 0 auto;
-            width: 100%;
-            height: auto;
-            max-height: 56%;
-            background: #14100b;
-            box-shadow: 0 10px 26px rgba(10, 7, 3, 0.34);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-          }
+          /* Inside @media (max-width: 739px) */
+          /* replaced for full screen image on mobile without border */
+.sks-image-col {
+  flex: 0 0 56%;
+  width: 100%;
+  height: 56%;
+  max-height: none;
+  background: #14100b;
+  box-shadow: 0 10px 26px rgba(10, 7, 3, 0.34);
+  overflow: hidden;
+}
 
-          .sks-image-col img {
-            width: 100%;
-            height: auto;
-            max-height: 100%;
-            object-fit: contain;
-            object-position: center center;
-          }
+.sks-image-col img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center top;
+}
 
           /* COMPACT TEXT BAND BELOW (~26–32% of total screen) */
           .sks-text-col {
@@ -1305,7 +1298,7 @@ export default function AboutServicesSection() {
               }
             >
               <Image
-                src="/about/about.png"
+                src="/about/about.webp"
                 alt="SKS Groups — architects, engineers and builders"
                 width={1650}
                 height={2000}

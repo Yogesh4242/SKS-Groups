@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const FRAME_COUNT = 203;
@@ -199,6 +199,22 @@ export default function HeroFramesWheel() {
     };
   }, [paths]);
 
+    const [hasScrolled, setHasScrolled] = useState(false);
+
+
+  // scroll detection for scroll indicator
+useEffect(() => {
+  const handleScroll = () => {
+    setHasScrolled(window.scrollY > 5);
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+  };
+}, []);
+
   return (
     <section ref={heroRef} data-hero-frames className="relative h-[400vh] w-full bg-black">
       
@@ -210,32 +226,36 @@ export default function HeroFramesWheel() {
       <div className="sticky top-0 z-10 h-screen w-full overflow-hidden">
         <div ref={canvasWrapRef} className="absolute inset-0 will-change-transform">
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-          {/* Vignette Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/40" />
+          {/* Vignette */}
+          <div className="absolute inset-0 bg-linear-to-b from-black/10 via-black/20 to-black/40" />
         </div>
 
-        {/* PROPER LAYOUT */}
+        {/* MAIN CONTENT */}
         <div className="relative z-10 flex h-full w-full items-center justify-end px-6 sm:px-12 md:px-20 lg:px-32">
-          {/* Scaled down max-width for a tighter, high-end editorial feel */}
-          <div className="w-full max-w-[560px] text-left">
-            
-            <p className="mb-4 pl-2 font-['Outfit',sans-serif] text-[11px] font-semibold uppercase tracking-[0.25em] text-[#c9a03d] ">
+
+          <div className="w-full max-w-140 text-left">
+
+            <p className="mb-4 font-['Outfit',sans-serif] text-[15px] font-semibold uppercase tracking-[0.25em] text-[#c9a03d]">
               SKS GROUPS
             </p>
 
-            {/* Scaled heading to guarantee single-line fit. Added whitespace-nowrap to the italic span */}
             <h1 className="mb-5 font-['Cormorant_Garamond',serif] text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f0ebe3] sm:text-5xl md:text-6xl lg:text-[4.2rem]">
               WE BUILD WHAT
               <br />
-              <span className="whitespace-nowrap font-light italic text-[#e2c06a]">OTHERS ONLY PLAN.</span>
+              <span className="whitespace-nowrap font-light italic text-[#e2c06a]">
+                OTHERS ONLY PLAN.
+              </span>
             </h1>
 
-            <p className="mb-8 max-w-[440px] font-['Outfit',sans-serif] text-sm font-light leading-[1.8] text-[#8a8279] sm:text-base pl-2">
-              We take on challenging projects, solve complex problems, and deliver work built around precision, safety, and results.
-            </p>
+            <p className=" md:mb-8 max-w-110 pl-2 font-['Outfit',sans-serif] text-sm font-light leading-[1.8] text-[#8a8279] sm:text-base">
+  We take on challenging projects, solve complex problems,
+  <br />
+  and deliver work built around precision, safety, and results.
+</p>
 
-            {/* Scaled down buttons to match the refined typography */}
-            <div className="pointer-events-auto flex flex-col gap-3 sm:flex-row pl-1">
+            {/* MAIN BUTTONS */}
+            <div className="pointer-events-auto flex translate-y-8 flex-col gap-3 pl-1 sm:translate-y-0 sm:flex-row">
+
               <Link
                 href="/projects"
                 className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-[13px] font-semibold text-black transition-all duration-300 hover:scale-[1.03] hover:bg-white/90"
@@ -249,21 +269,29 @@ export default function HeroFramesWheel() {
               >
                 Contact Us
               </Link>
+
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator - Positioned Left to balance the Right-heavy text */}
-      <div className="absolute bottom-10 left-6 z-10 hidden flex-col items-center gap-3 text-white/60 sm:left-12 md:left-20 md:flex lg:left-32">
-        <span className="text-[10px] font-medium uppercase tracking-[0.3em]">
-          Scroll
-        </span>
-        <div className="h-16 w-px overflow-hidden bg-white/20">
-          <div className="h-1/2 w-full animate-pulse bg-white" />
-        </div>  
+        {/* SCROLL INDICATOR */}
+        <div
+          className={`pointer-events-none absolute bottom-10 left-6 z-50 flex flex-col items-center gap-3 text-white/70 transition-all duration-700 ease-out sm:left-12 md:left-20 lg:left-32 ${
+            hasScrolled
+              ? 'translate-y-4 opacity-0'
+              : 'translate-y-0 opacity-100'
+          }`}
+        >
+          <span className="text-[10px] font-medium uppercase tracking-[0.3em]">
+            Scroll
+          </span>
+
+          <div className="h-16 w-px overflow-hidden bg-white/20">
+            <div className="h-1/2 w-full animate-pulse bg-white" />
+          </div>
+        </div>
+
       </div>
-      
     </section>
   );
 }

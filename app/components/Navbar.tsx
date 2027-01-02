@@ -79,11 +79,11 @@ export default function Navbar() {
 
         <div className="cta-wrapper">
           <div className="cta-inner">
-            <a href="tel:+918190923665" className={`cta-text ${showPhone ? "visible" : "hidden-up"}`}>
-              +91 81909 23665
+            <a href="tel:+919962819789" className={`cta-text ${showPhone ? "visible" : "hidden-up"}`}>
+              +91 99628 19789
             </a>
-            <a href="mailto:contact.sksgroups.net" className={`cta-text ${!showPhone ? "visible" : "hidden-down"}`}>
-              contact.sksgroups.net
+            <a href="mailto:sksgroupinfra@gmail.com" className={`cta-text ${!showPhone ? "visible" : "hidden-down"}`}>
+              sksgroupinfra@gmail.com
             </a>
           </div>
         </div>

@@ -54,25 +54,25 @@ const GALLERY_BOXES: GalleryBoxConfig[] = [
   // ── ROW 1 ──
   {
     id: 1,
-    name: 'Apache residence',
+    name: '__',
     src: '/gallery/1.png',
     left: 1, top: 1, width: 20, height: 500, aspect: '3/4', z: 2,
   },
   {
     id: 2,
-    name: 'Sowcarpet project',
-    src: '/gallery/2.png',
+    name: 'Sowcarpet project (img-needed)',
+    src: '/gallery/11.png',
     left: 24, top: 4, width: 15, aspect: '1/1', z: 3,
   },
   {
     id: 3,
-    name: 'Nova villa',
+    name: '__',
     src: '/gallery/3.png',
     left: 42, top: 4, width: 20, height: 450, aspect: '2/3', z: 2,
   },
   {
     id: 4,
-    name: 'Canteen project',
+    name: 'Apache residence',
     src: '/gallery/4.png',
     left: 65, top: 1, width: 50, height: 400, aspect: '4/3', z: 4,
   },
@@ -80,25 +80,25 @@ const GALLERY_BOXES: GalleryBoxConfig[] = [
   // ── ROW 2 ──
   {
     id: 5,
-    name: 'Apache residence',
-    src: '/gallery/5.png',
+    name: 'Terrace Garden',
+    src: '/gallery/7.png',
     left: -20, top: 41, width: 40, aspect: '3/2', z: 3,
   },
   {
     id: 6,
-    name: 'Sowcarpet project',
+    name: 'Apache residence',
     src: '/gallery/6.png',
     left: 22, top: 30, width: 18, height: 550, aspect: '2/3', z: 2,
   },
   {
     id: 7,
-    name: 'Nova villa',
-    src: '/gallery/7.png',
+    name: 'Apache residence',
+    src: '/gallery/5.png',
     left: 41, top: 35.6, width: 35, aspect: '4/2', z: 5,
   },
   {
     id: 8,
-    name: 'Canteen project',
+    name: '__',
     src: '/gallery/8.png',
     left: 77, top: 30, width: 25, height: 600, aspect: '1/2', z: 3,
   },
@@ -106,25 +106,25 @@ const GALLERY_BOXES: GalleryBoxConfig[] = [
   // ── ROW 3 ──
   {
     id: 9,
-    name: 'Apache residence',
+    name: '__',
     src: '/gallery/9.png',
     left: -2, top: 72, width: 32, height: 400, aspect: '1/1', z: 2,
   },
   {
     id: 10,
-    name: 'Sowcarpet project',
+    name: 'Apache residence',
     src: '/gallery/10.png',
     left: 31, top: 76, width: 18, aspect: '1/1', z: 4,
   },
   {
     id: 11,
-    name: 'Nova villa',
+    name: 'Sowcarpet project',
     src: '/gallery/11.png',
     left: 50, top: 67.6, width: 17, aspect: '9/16', z: 3,
   },
   {
     id: 12,
-    name: 'Canteen project',
+    name: 'Apache residence',
     src: '/gallery/12.png',
     left: 68, top: 69, width: 40, height: 420, aspect: '4/3', z: 2,
   },

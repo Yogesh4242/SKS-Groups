@@ -85,7 +85,7 @@ export default function FullImageApache() {
 
         <div className="exp-btn-wrapper mt-6 max-w-full sm:mt-8 md:mt-10 lg:pr-10">
           <Link
-            href="/projects/dreamwalk/project1"
+            href="https://dreamwalk.sksgroups.net/projects/Apache-Residence"
             className="group inline-flex h-12 max-w-full items-center justify-center gap-3 rounded-full border border-white/20 bg-white/[0.04] px-5 font-['Outfit',sans-serif] text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-[#c9a03d] backdrop-blur-md transition-all duration-400 hover:border-[#c9a03d] hover:bg-[#c9a03d] hover:tracking-[0.2em] hover:text-[#000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a03d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#131313] max-[359px]:gap-2 max-[359px]:px-4 max-[359px]:text-[10px] max-[359px]:tracking-[0.1em] sm:h-14 sm:gap-4 sm:px-8 "
           >
             <span>Experience our project in 3D</span>
@@ -115,7 +115,7 @@ export default function FullImageApache() {
 
   {/* Desktop + Tablet */}
   <Image
-    src="/full-screen-image/full-screen-apache.png"
+    src="/full-screen-image/full-screen-apache.webp"
     alt="3D Project Experience"
     fill
     sizes="100vw"
@@ -126,7 +126,7 @@ export default function FullImageApache() {
 
   {/* Mobile */}
   <Image
-    src="/full-screen-image/mobile-full-screen.png"
+    src="/full-screen-image/mobile-full-screen.webp"
     alt="3D Project Experience"
     fill
     sizes="100vw"
